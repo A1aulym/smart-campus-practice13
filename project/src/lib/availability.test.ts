@@ -65,7 +65,21 @@ describe("checkAvailability boundary tests (T01–T16)", () => {
     expect(result.available).toBe(false);
     expect(result.reason).toBe("too_long");
   });
+  
+  it("AC6: provides clear feedback for a 121-minute request", () => {
+    const room = defaultRoom();
+    const originalBookings = JSON.stringify(room.bookings);
 
+    const result = checkAvailability(720, 841, room);
+
+    expect(result.available).toBe(false);
+    expect(result.reason).toBe("too_long");
+    expect(result.message).toContain("cannot exceed 120 minutes");
+    expect(result.message).toContain("requested 121 minutes");
+    expect(result.message).toContain("Please choose a shorter time interval.");
+    expect(JSON.stringify(room.bookings)).toBe(originalBookings);
+  });
+  
   // T08 — AC4: touching before existing booking is available
   it("T08 AC4: touching before existing booking is available", () => {
     const room = defaultRoom();
