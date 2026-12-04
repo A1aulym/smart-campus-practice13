@@ -72,7 +72,7 @@ export function checkAvailability(
     return {
       available: false,
       reason: "too_long",
-      message: `Bookings may not exceed ${MAX_BOOKING_MINUTES} minutes (requested ${end - start} min).`,
+      message: `Booking duration cannot exceed ${MAX_BOOKING_MINUTES} minutes (requested ${end - start} minutes). Please choose a shorter time interval.`,
     };
   }
 
